@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever with you 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    height:100vh; display:flex; justify-content:center; align-items:center;
+    background:linear-gradient(135deg,#ffc0cb,#ffe4ec,#ffd6e8);
+    font-family:'Great Vibes', cursive; text-align:center; overflow:hidden;
+}
+.container {
+    position:relative; z-index:2; padding:30px; backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.15); border-radius:25px;
+    box-shadow:0 0 40px rgba(255,105,180,0.4); transition:opacity 0.8s ease;
+}
+h1 { font-size:2.7rem; color:#fff; margin-bottom:40px;
+    text-shadow:0 0 15px rgba(255,105,180,0.8); }
+.button-group { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+button { padding:14px 30px; border-radius:50px; border:none; font-size:1.2rem;
+    cursor:pointer; transition:all 0.4s ease; }
+.yes-btn { background:#ff6fa5; color:white; }
+.no-btn { background:white; color:#ff6fa5; }
+button:hover { transform:scale(1.15); box-shadow:0 0 20px rgba(255,105,180,0.7); }
+.fade-out { animation:fadeOut 0.8s forwards; }
+.fade-in { animation:fadeIn 1s forwards; }
+@keyframes fadeOut { from{opacity:1;} to{opacity:0;} }
+@keyframes fadeIn { from{opacity:0; transform:scale(0.9);} to{opacity:1; transform:scale(1);} }
+.glow { font-size:2.7rem; color:#fff; text-shadow:0 0 15px #ff69b4,0 0 30px #ff1493,0 0 45px #ff1493; }
+.heart { position:absolute; bottom:-20px; color:rgba(255,255,255,0.7); font-size:20px; animation:floatUp 8s linear infinite; }
+@keyframes floatUp { 0%{transform:translateY(0);opacity:1;} 100%{transform:translateY(-110vh);opacity:0;} }
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f0b46e9f.mp3?filename=romantic-love-ambient-110074.mp3" type="audio/mp3">
+</audio>
+<div class="container" id="content">
+    <h1>Will you be my forever, Bilal?</h1>
+    <div class="button-group">
+        <button class="yes-btn" onclick="yesClicked()">💗 Yes</button>
+        <button class="no-btn" onclick="noClicked()">🤍 No</button>
+    </div>
+</div>
+<script>
+const music=document.getElementById("bgMusic");
+document.body.addEventListener("click",function(){music.play();},{once:true});
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart"); heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},8000);
+}
+setInterval(createHeart,500);
+function yesClicked(){
+    const content=document.getElementById("content");
+    content.classList.add("fade-out");
+    setTimeout(()=>{
+        content.innerHTML=`<div class="fade-in"><div class="glow">You are officially mine 💍💕</div></div>`;
+    },800);
+}
+function noClicked(){
+    const content=document.getElementById("content");
+    content.classList.add("fade-out");
+    setTimeout(()=>{
+        content.innerHTML=`<div class="fade-in"><div class="glow">You have to be mine 😌❤️</div></div>`;
+    },800);
+}
+</script>
+</body>
+</html>
